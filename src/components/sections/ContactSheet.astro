@@ -1,0 +1,28 @@
+---
+import Button from '../ui/Button.astro';
+---
+
+<section data-sheet="contact" class="sheet-panel hidden paper-sheet rounded-b-2xl rounded-tr-2xl p-6 sm:p-10 space-y-8">
+  <header class="border-b border-stone-200 dark:border-slate-700/80 pb-5 space-y-1">
+    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="contact.title">Contacto</h2>
+    <p class="text-sm text-stone-600 dark:text-slate-400" data-i18n="contact.subtitle">
+      Canales directos para conectar o colaborar
+    </p>
+  </header>
+
+  <p class="text-sm sm:text-base text-stone-700 dark:text-slate-300 max-w-xl leading-relaxed" data-i18n="contact.note">
+    Si buscas un perfil de seguridad enfocado en Supply Chain, automatización y trabajo potenciado con IA, conversemos.
+  </p>
+
+  <div class="flex flex-wrap gap-3">
+    <Button href="https://www.linkedin.com/in/christiansurbinag" target="_blank" rel="noopener noreferrer" variant="primary">
+      <span data-i18n="contact.linkedin">LinkedIn</span>
+    </Button>
+    <Button href="https://github.com/Chrissart" target="_blank" rel="noopener noreferrer" variant="secondary">
+      <span data-i18n="contact.github">GitHub</span>
+    </Button>
+    <Button href="mailto:christianurbina1308@gmail.com" variant="secondary">
+      <span data-i18n="contact.email">Correo electrónico</span>
+    </Button>
+  </div>
+</section>

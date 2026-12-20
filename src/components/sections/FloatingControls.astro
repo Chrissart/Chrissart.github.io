@@ -1,0 +1,13 @@
+---
+import ThemeToggle from '../ui/ThemeToggle.astro';
+import LangToggle from '../ui/LangToggle.astro';
+---
+
+<div
+  id="floating-controls"
+  class="floating-controls fixed top-4 right-4 z-50 flex items-center gap-1 px-2 py-1 rounded-full bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border border-stone-300/80 dark:border-slate-700/80 shadow-md"
+>
+  <LangToggle />
+  <div class="w-px h-4 bg-stone-300 dark:bg-slate-700"></div>
+  <ThemeToggle />
+</div>

@@ -1,0 +1,33 @@
+---
+interface Props {
+  tabId: string;
+  label: string;
+  color: 'slate' | 'emerald' | 'amber' | 'sky' | 'violet' | 'rose';
+  active?: boolean;
+}
+
+const { tabId, label, color, active = false } = Astro.props;
+
+const colorMap = {
+  slate: 'border-t-slate-600 dark:border-t-slate-400 text-slate-800 dark:text-slate-200',
+  emerald: 'border-t-emerald-500 text-emerald-800 dark:text-emerald-300',
+  amber: 'border-t-amber-500 text-amber-800 dark:text-amber-300',
+  sky: 'border-t-sky-500 text-sky-800 dark:text-sky-300',
+  violet: 'border-t-violet-500 text-violet-800 dark:text-violet-300',
+  rose: 'border-t-rose-500 text-rose-800 dark:text-rose-300',
+};
+---
+
+<button
+  type="button"
+  data-tab-trigger={tabId}
+  aria-selected={active ? 'true' : 'false'}
+  class={`tab-divider group relative px-3.5 py-2 rounded-t-lg border-t-4 border-x border-stone-300/80 dark:border-slate-700/80 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer whitespace-nowrap select-none ${colorMap[color]} ${
+    active
+      ? 'bg-white dark:bg-[#1c222d] -mb-px z-10 shadow-sm translate-y-0'
+      : 'bg-stone-200/70 dark:bg-slate-800/60 opacity-75 hover:opacity-100 hover:-translate-y-0.5'
+  }`}
+>
+  <slot name="icon" />
+  <span data-tab-label={tabId}>{label}</span>
+</button>

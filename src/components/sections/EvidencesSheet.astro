@@ -1,0 +1,161 @@
+---
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+
+export interface EvidenceItem {
+  id: string;
+  category: 'supply-chain' | 'automation' | 'ai-security';
+  tagEs: string;
+  tagEn: string;
+  titleEs: string;
+  titleEn: string;
+  summaryEs: string;
+  summaryEn: string;
+  contextEs: string;
+  contextEn: string;
+  approachEs: string;
+  approachEn: string;
+  impactEs: string;
+  impactEn: string;
+  tools: string[];
+}
+
+export const evidences: EvidenceItem[] = [
+  {
+    id: 'supply-chain-hardening',
+    category: 'supply-chain',
+    tagEs: 'Supply Chain',
+    tagEn: 'Supply Chain',
+    titleEs: 'Endurecimiento de Pipeline & Verificación de Artefactos',
+    titleEn: 'Pipeline Hardening & Artifact Verification',
+    summaryEs: 'Plantilla de caso anonimizado sobre controles de integridad en dependencias y CI/CD.',
+    summaryEn: 'Anonymized case template on dependency integrity and CI/CD controls.',
+    contextEs: 'Equipos de desarrollo con múltiples repositorios y dependencias de terceros necesitaban detectar riesgos sin frenar entregas.',
+    contextEn: 'Engineering teams managing multiple repositories and third-party dependencies needed risk visibility without slowing down releases.',
+    approachEs: 'Integración de controles automatizados de SCA/SAST en flujos de CI, políticas de bloqueo por severidad real y validación de artefactos.',
+    approachEn: 'Integrated automated SCA/SAST controls into CI workflows, severity-based gating policies, and artifact validation.',
+    impactEs: 'Reducción de exposición en dependencias críticas y mayor trazabilidad en cada despliegue. (Reemplazar con métricas reales).',
+    impactEn: 'Reduced exposure in critical dependencies and improved traceability per release. (Replace with real metrics).',
+    tools: ['CI/CD', 'SCA / SAST', 'SBOM', 'Python'],
+  },
+  {
+    id: 'ai-assisted-triage',
+    category: 'ai-security',
+    tagEs: 'IA + Seguridad',
+    tagEn: 'AI + Security',
+    titleEs: 'Triaje Asistido por IA y Priorización de Hallazgos',
+    titleEn: 'AI-Assisted Vulnerability Triage & Prioritization',
+    summaryEs: 'Plantilla de caso sobre uso de IA como multiplicador para filtrar falsos positivos.',
+    summaryEn: 'Case template on using AI as a force multiplier to filter false positives.',
+    contextEs: 'Alto volumen de alertas de seguridad dificultaba distinguir hallazgos explotables de falsos positivos.',
+    contextEn: 'High volume of security alerts made it difficult to separate exploitable findings from false positives.',
+    approachEs: 'Diseño de flujo asistido por IA para correlacionar contexto de código, generar resúmenes accionables y acelerar la remediación.',
+    approachEn: 'Designed an AI-assisted workflow to correlate code context, generate actionable summaries, and speed up remediation.',
+    impactEs: 'Menor tiempo de análisis por alerta y respuestas más claras para los equipos de desarrollo. (Reemplazar con tu caso real).',
+    impactEn: 'Faster analysis time per alert and clearer remediation guidance for engineering teams. (Replace with your real case).',
+    tools: ['LLMs', 'Python', 'APIs', 'Security Ops'],
+  },
+  {
+    id: 'security-automation',
+    category: 'automation',
+    tagEs: 'Automatización',
+    tagEn: 'Automation',
+    titleEs: 'Automatización de Controles y Reporteo Continuo',
+    titleEn: 'Continuous Control & Reporting Automation',
+    summaryEs: 'Plantilla de caso sobre eliminación de tareas manuales repetitivas en seguridad.',
+    summaryEn: 'Case template on eliminating repetitive manual security tasks.',
+    contextEs: 'Procesos manuales de recolección de evidencias y seguimiento consumían horas operativas cada semana.',
+    contextEn: 'Manual evidence collection and follow-up processes consumed operational hours every week.',
+    approachEs: 'Desarrollo de scripts e integraciones vía API para consolidar hallazgos, notificar responsables y generar reportes automáticos.',
+    approachEn: 'Built scripts and API integrations to consolidate findings, notify owners, and generate automated reports.',
+    impactEs: 'Ahorro sostenido de tiempo operativo y visibilidad continua del estado de seguridad. (Reemplazar con tu caso real).',
+    impactEn: 'Sustained operational time savings and continuous visibility into security posture. (Replace with your real case).',
+    tools: ['Python', 'REST APIs', 'GitHub Actions', 'Automation'],
+  },
+];
+---
+
+<section data-sheet="evidences" class="sheet-panel hidden paper-sheet rounded-b-2xl rounded-tr-2xl p-6 sm:p-10 space-y-6">
+  <header class="border-b border-stone-200 dark:border-slate-700/80 pb-5 space-y-1">
+    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="evidences.title">Portafolio de Evidencias</h2>
+    <p class="text-sm text-stone-600 dark:text-slate-400" data-i18n="evidences.subtitle">
+      Fichas técnicas anonimizadas y laboratorios (respetando acuerdos de confidencialidad)
+    </p>
+  </header>
+
+  <!-- Index view -->
+  <div id="evidences-index" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    {
+      evidences.map((item) => (
+        <article class="flex flex-col justify-between p-5 rounded-xl border border-stone-200 dark:border-slate-700/80 bg-stone-50/70 dark:bg-slate-800/40 hover:border-emerald-500/60 transition-colors space-y-4">
+          <div class="space-y-2.5">
+            <Badge variant="sky">
+              <span data-ev-tag={item.id}>{item.tagEs}</span>
+            </Badge>
+            <h3 class="font-semibold text-base leading-snug" data-ev-title={item.id}>
+              {item.titleEs}
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-600 dark:text-slate-400 leading-relaxed" data-ev-summary={item.id}>
+              {item.summaryEs}
+            </p>
+          </div>
+          <div class="pt-2 flex items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1">
+              {item.tools.slice(0, 2).map((t) => (
+                <span class="text-[11px] px-2 py-0.5 rounded bg-stone-200/70 dark:bg-slate-700/70 text-stone-700 dark:text-slate-300 font-mono">
+                  {t}
+                </span>
+              ))}
+            </div>
+            <button
+              type="button"
+              data-open-evidence={item.id}
+              class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer shrink-0"
+              data-i18n="evidences.readMore"
+            >
+              Abrir hoja
+            </button>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <!-- Detail sheet view -->
+  <div id="evidence-detail" class="hidden animate-sheet-in space-y-6">
+    <Button id="evidence-back-btn" variant="ghost" class="px-2 py-1 text-xs">
+      ← <span data-i18n="evidences.backToList">Volver al índice</span>
+    </Button>
+
+    <div class="space-y-2">
+      <Badge variant="sky"><span id="detail-tag"></span></Badge>
+      <h3 id="detail-title" class="text-xl sm:text-2xl font-bold"></h3>
+      <div id="detail-tools" class="flex flex-wrap gap-1.5 pt-1"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+      <div class="p-4 rounded-xl border border-stone-200 dark:border-slate-700/80 bg-stone-50/70 dark:bg-slate-800/40 space-y-1.5">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400" data-i18n="evidences.contextLabel">
+          Contexto / Reto
+        </h4>
+        <p id="detail-context" class="text-sm text-stone-700 dark:text-slate-300 leading-relaxed"></p>
+      </div>
+      <div class="p-4 rounded-xl border border-stone-200 dark:border-slate-700/80 bg-stone-50/70 dark:bg-slate-800/40 space-y-1.5">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400" data-i18n="evidences.approachLabel">
+          Enfoque & Herramientas
+        </h4>
+        <p id="detail-approach" class="text-sm text-stone-700 dark:text-slate-300 leading-relaxed"></p>
+      </div>
+      <div class="p-4 rounded-xl border border-stone-200 dark:border-slate-700/80 bg-stone-50/70 dark:bg-slate-800/40 space-y-1.5">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400" data-i18n="evidences.impactLabel">
+          Impacto
+        </h4>
+        <p id="detail-impact" class="text-sm text-stone-700 dark:text-slate-300 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ evidences }} is:inline>
+  window.__EVIDENCES__ = evidences;
+</script>

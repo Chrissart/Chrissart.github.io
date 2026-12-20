@@ -1,0 +1,28 @@
+---
+import Badge from '../ui/Badge.astro';
+---
+
+<section data-sheet="profile" class="sheet-panel hidden paper-sheet rounded-b-2xl rounded-tr-2xl p-6 sm:p-10 space-y-8">
+  <header class="border-b border-stone-200 dark:border-slate-700/80 pb-5 space-y-1">
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="profile.title">Perfil & Enfoque</h2>
+      <Badge variant="emerald">AI-Augmented Engineer</Badge>
+    </div>
+    <p class="text-sm text-stone-600 dark:text-slate-400" data-i18n="profile.subtitle">
+      Ingeniería en Seguridad · Matemáticas Aplicadas y Computación (UNAM)
+    </p>
+  </header>
+
+  <div id="profile-summary" class="space-y-4 text-sm sm:text-base leading-relaxed text-stone-700 dark:text-slate-300">
+    <!-- Populated by i18n script -->
+  </div>
+
+  <div class="space-y-4">
+    <h3 class="text-sm font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400" data-i18n="profile.pillarsTitle">
+      Pilares de trabajo
+    </h3>
+    <div id="profile-pillars" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- Populated by i18n script -->
+    </div>
+  </div>
+</section>

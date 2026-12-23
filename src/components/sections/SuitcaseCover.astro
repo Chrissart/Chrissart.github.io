@@ -3,48 +3,64 @@ import Badge from '../ui/Badge.astro';
 import Button from '../ui/Button.astro';
 ---
 
-<section
-  data-sheet="cover"
-  class="sheet-panel animate-sheet-in rounded-2xl bg-slate-900 dark:bg-slate-950 text-stone-100 p-8 sm:p-12 border border-slate-800 shadow-2xl relative overflow-hidden"
->
-  <!-- Subtle tactile stitching / briefcase clasp accent -->
-  <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-emerald-500 via-sky-500 to-violet-500"></div>
-  <div class="absolute right-8 top-8 hidden sm:flex items-center gap-2 text-xs text-slate-400 font-mono">
-    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-    <span data-i18n="cover.location">Ciudad de México, MX</span>
-  </div>
+<section data-sheet="cover" class="sheet-panel animate-sheet-in flex flex-col items-center">
+  <!-- Briefcase Shell -->
+  <div id="briefcase-lid" class="w-full rounded-2xl bg-gradient-to-b from-[#3b261c] via-[#2b1b14] to-[#1e120d] dark:from-[#261a14] dark:via-[#1c130f] dark:to-[#120c09] text-stone-100 border border-[#4a3124] dark:border-[#33221a] shadow-[0_28px_65px_-15px_rgba(0,0,0,0.75)] relative overflow-hidden transition-transform duration-500 origin-top">
+    <!-- Top latches row -->
+    <div class="flex items-center justify-between px-10 sm:px-16 pt-4">
+      <div class="w-10 h-3 rounded-sm bg-gradient-to-b from-stone-300 to-stone-500 border border-stone-600 shadow-sm"></div>
+      <div class="w-10 h-3 rounded-sm bg-gradient-to-b from-stone-300 to-stone-500 border border-stone-600 shadow-sm"></div>
+    </div>
 
-  <div class="max-w-2xl space-y-6 pt-2">
-    <Badge variant="emerald" class="bg-emerald-950/80 text-emerald-300 border-emerald-700/60">
-      <span data-i18n="cover.badge">Portafolio de Evidencias · Era IA</span>
-    </Badge>
+    <div class="px-8 sm:px-12 py-8 sm:py-10 space-y-7">
+      <div class="flex items-center justify-between gap-4">
+        <Badge variant="neutral" class="bg-black/35 text-stone-300 border-stone-700/70">
+          <span data-i18n="cover.badge">Portafolio de Evidencias</span>
+        </Badge>
+        <div class="hidden sm:flex items-center gap-2 text-xs text-stone-400 font-mono">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span data-i18n="cover.location">Ciudad de México, MX</span>
+        </div>
+      </div>
 
-    <div class="space-y-2">
-      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white" data-i18n="cover.name">
-        Christian Urbina
-      </h1>
-      <p class="text-base sm:text-lg font-medium text-emerald-400" data-i18n="cover.role">
-        Cybersecurity Developer · Supply Chain Security & Automation
+      <!-- Brushed Metal Nameplate -->
+      <div class="max-w-2xl p-6 rounded-xl bg-gradient-to-br from-stone-200 via-stone-300 to-stone-400 text-stone-900 border border-white/50 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_8px_20px_rgba(0,0,0,0.4)] space-y-1.5">
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-stone-900" data-i18n="cover.name">
+          Christian Urbina
+        </h1>
+        <p class="text-sm sm:text-base font-semibold text-stone-700" data-i18n="cover.role">
+          Cybersecurity Developer · Supply Chain Security & Automation (En la era de la IA)
+        </p>
+      </div>
+
+      <p class="max-w-2xl text-sm sm:text-base text-stone-300/90 leading-relaxed" data-i18n="cover.tagline">
+        Seguridad aplicada en múltiples capas de la cadena de suministro de software, automatización e integración de IA como multiplicador técnico.
       </p>
-    </div>
 
-    <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="cover.tagline">
-      Seguridad aplicada en múltiples capas de la cadena de suministro de software, automatización e integración de IA como multiplicador técnico.
-    </p>
+      <div class="pt-3 flex flex-wrap items-center justify-between gap-4 border-t border-white/10">
+        <button
+          id="open-portfolio-btn"
+          type="button"
+          class="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg bg-stone-100 hover:bg-white text-stone-900 font-semibold text-sm shadow-md transition-all cursor-pointer"
+        >
+          <span data-i18n="cover.openBtn">Abrir portafolio</span>
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
 
-    <div class="pt-4 flex flex-wrap items-center gap-3">
-      <Button id="open-portfolio-btn" variant="primary" class="bg-emerald-500 text-slate-950 hover:bg-emerald-400">
-        <span data-i18n="cover.openBtn">Abrir portafolio</span>
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-        </svg>
-      </Button>
-      <Button href="https://github.com/Chrissart" target="_blank" rel="noopener noreferrer" variant="secondary" class="bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700">
-        GitHub
-      </Button>
-      <Button href="https://www.linkedin.com/in/christiansurbinag" target="_blank" rel="noopener noreferrer" variant="secondary" class="bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700">
-        LinkedIn
-      </Button>
+        <div class="flex items-center gap-2.5">
+          <Button href="https://github.com/Chrissart" target="_blank" rel="noopener noreferrer" variant="secondary" class="bg-black/35 text-stone-200 border-stone-700/80 hover:bg-black/55">
+            GitHub
+          </Button>
+          <Button href="https://www.linkedin.com/in/christiansurbinag" target="_blank" rel="noopener noreferrer" variant="secondary" class="bg-black/35 text-stone-200 border-stone-700/80 hover:bg-black/55">
+            LinkedIn
+          </Button>
+        </div>
+      </div>
     </div>
   </div>
+
+  <!-- Sleek Bottom Briefcase Handle -->
+  <div class="w-32 sm:w-40 h-5 rounded-b-xl border-b-[6px] border-x-[6px] border-[#261812] dark:border-[#1a100c] bg-transparent -mt-px shadow-md"></div>
 </section>

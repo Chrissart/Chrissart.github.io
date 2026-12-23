@@ -3,9 +3,9 @@ export type Lang = 'es' | 'en';
 export const translations = {
   es: {
     cover: {
-      badge: 'Portafolio de Evidencias · Era IA',
+      badge: 'Portafolio de Evidencias',
       name: 'Christian Urbina',
-      role: 'Cybersecurity Developer · Supply Chain Security & Automation',
+      role: 'Cybersecurity Developer · Supply Chain Security & Automation (En la era de la IA)',
       tagline:
         'Seguridad aplicada en múltiples capas de la cadena de suministro de software, automatización e integración de IA como multiplicador técnico.',
       openBtn: 'Abrir portafolio',
@@ -117,9 +117,9 @@ export const translations = {
   },
   en: {
     cover: {
-      badge: 'Evidence Portfolio · AI Era',
+      badge: 'Evidence Portfolio',
       name: 'Christian Urbina',
-      role: 'Cybersecurity Developer · Supply Chain Security & Automation',
+      role: 'Cybersecurity Developer · Supply Chain Security & Automation (In the AI era)',
       tagline:
         'Securing multiple layers of the software supply chain through automation, engineering, and AI as a technical force multiplier.',
       openBtn: 'Open portfolio',

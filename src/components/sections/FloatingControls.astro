@@ -1,13 +1,47 @@
 ---
-import ThemeToggle from '../ui/ThemeToggle.astro';
-import LangToggle from '../ui/LangToggle.astro';
 ---
 
-<div
-  id="floating-controls"
-  class="floating-controls fixed top-4 right-4 z-50 flex items-center gap-1 px-2 py-1 rounded-full bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border border-stone-300/80 dark:border-slate-700/80 shadow-md"
->
-  <LangToggle />
-  <div class="w-px h-4 bg-stone-300 dark:bg-slate-700"></div>
-  <ThemeToggle />
+<!-- Top-left: Accordion Stacked Playing Cards for ES / EN -->
+<div class="floating-controls fixed top-4 left-4 z-50">
+  <button
+    id="lang-toggle"
+    type="button"
+    aria-label="Switch language"
+    title="Cambiar idioma / Switch language"
+    class="group relative w-14 h-10 cursor-pointer focus:outline-none"
+  >
+    <!-- Back card -->
+    <span
+      id="lang-card-back"
+      class="absolute inset-0 rounded-lg bg-stone-300 dark:bg-slate-700 border border-stone-400/80 dark:border-slate-600 shadow-md flex items-center justify-center text-[11px] font-bold tracking-wider text-stone-600 dark:text-slate-300 translate-x-2 translate-y-1 rotate-6 group-hover:translate-x-3 group-hover:rotate-12 transition-all duration-300"
+    >
+      EN
+    </span>
+    <!-- Front card -->
+    <span
+      id="lang-card-front"
+      class="absolute inset-0 rounded-lg bg-stone-50 dark:bg-slate-800 border border-stone-300 dark:border-slate-500 shadow-lg flex items-center justify-center text-xs font-extrabold tracking-wider text-stone-900 dark:text-white transition-all duration-300 group-hover:-translate-y-0.5"
+    >
+      ES
+    </span>
+  </button>
+</div>
+
+<!-- Top-right: Physical Inline Desk Lamp Rocker Switch -->
+<div class="floating-controls fixed top-4 right-4 z-50 flex flex-col items-center">
+  <div class="w-1 h-4 bg-stone-950 -mt-4 mb-0.5 rounded-full"></div>
+  <button
+    id="theme-toggle"
+    type="button"
+    aria-label="Toggle desk lamp"
+    title="Lámpara de escritorio / Desk lamp"
+    class="group relative flex items-center justify-center w-24 h-10 rounded-full bg-gradient-to-b from-stone-100 to-stone-300 dark:from-stone-700 dark:to-stone-800 border border-stone-400/80 dark:border-stone-600 shadow-[0_6px_16px_rgba(0,0,0,0.45)] cursor-pointer p-1.5"
+  >
+    <span class="w-14 h-6 rounded-sm bg-stone-900/90 p-0.5 flex items-center shadow-inner">
+      <span class="w-full h-full rounded-[2px] bg-gradient-to-r from-stone-50 via-stone-200 to-stone-300 dark:from-stone-500 dark:via-stone-400 dark:to-stone-300 shadow-sm flex items-center justify-between px-1.5 text-[9px] font-bold text-stone-700 dark:text-stone-900 transition-transform duration-200">
+        <span class="block dark:hidden text-amber-600">● ON</span>
+        <span class="hidden dark:block ml-auto text-stone-800">OFF ○</span>
+      </span>
+    </span>
+  </button>
 </div>

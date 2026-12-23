@@ -5,71 +5,165 @@
 @layer base {
   :root {
     --paper-bg: #faf7f2;
-    --paper-surface: #ffffff;
-    --paper-border: #e5dfd5;
-    --suitcase-bg: #ede6da;
-    --suitcase-cover: #1e293b;
+    --paper-surface: #fcfaf6;
+    --paper-border: #e2dacd;
+    --desk-wood: #3b2a20;
+    --desk-wood-edge: #261b14;
+    --velvet-mat: #1f1c1a;
     --ink-primary: #1c1917;
     --ink-secondary: #57534e;
   }
 
   .dark {
-    --paper-bg: #14181f;
-    --paper-surface: #1c222d;
-    --paper-border: #2d3646;
-    --suitcase-bg: #0d1016;
-    --suitcase-cover: #0f172a;
+    --paper-bg: #13161d;
+    --paper-surface: #181c24;
+    --paper-border: #2a3140;
+    --desk-wood: #14110f;
+    --desk-wood-edge: #0a0807;
+    --velvet-mat: #0e1015;
     --ink-primary: #f5f5f4;
     --ink-secondary: #a8a29e;
   }
 
   html {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: var(--suitcase-bg);
+    background-color: var(--desk-wood);
     color: var(--ink-primary);
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.4s ease, color 0.25s ease;
+  }
+
+  body {
+    background-color: var(--desk-wood);
+    background-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.03), transparent 70%);
   }
 }
 
-/* Tactile sheet enter/exit animations */
-@keyframes sheetSlideIn {
+/* Desk lamp warm cone of light (Light mode = Lamp ON) */
+.desk-lamp-light {
+  background: radial-gradient(
+    ellipse 65% 60% at 86% 6%,
+    rgba(255, 236, 195, 0.22) 0%,
+    rgba(255, 220, 160, 0.07) 45%,
+    transparent 75%
+  );
+  transition: opacity 0.45s ease;
+}
+
+.dark .desk-lamp-light {
+  opacity: 0;
+}
+
+/* Matte velvet desk mat */
+.velvet-mat {
+  background-color: var(--velvet-mat);
+  box-shadow:
+    inset 0 1px 10px rgba(0, 0, 0, 0.5),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 3D Hinged Briefcase Open Animation */
+@keyframes briefcaseOpen {
   0% {
     opacity: 0;
-    transform: translateY(18px) scale(0.985);
+    transform: perspective(1200px) rotateX(-22deg) scale(0.97);
+    transform-origin: top center;
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: perspective(1200px) rotateX(0deg) scale(1);
+    transform-origin: top center;
+  }
+}
+
+.animate-briefcase-open {
+  animation: briefcaseOpen 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Lift sheet from the stack to read */
+@keyframes liftSheetToFront {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) translateX(20px) scale(0.96);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-10px) translateX(-2px) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
   }
 }
 
 .animate-sheet-in {
-  animation: sheetSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: liftSheetToFront 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Subtle paper grain & shadow */
+/* Matte cotton paper texture */
 .paper-sheet {
   background-color: var(--paper-surface);
   border: 1px solid var(--paper-border);
   box-shadow:
-    0 10px 30px -10px rgba(0, 0, 0, 0.12),
-    0 2px 6px -1px rgba(0, 0, 0, 0.06);
+    0 16px 36px -12px rgba(0, 0, 0, 0.35),
+    0 2px 6px -1px rgba(0, 0, 0, 0.12);
 }
 
 .dark .paper-sheet {
   box-shadow:
-    0 14px 36px -10px rgba(0, 0, 0, 0.55),
-    0 2px 8px -1px rgba(0, 0, 0, 0.35);
+    0 20px 44px -12px rgba(0, 0, 0, 0.75),
+    0 2px 8px -1px rgba(0, 0, 0, 0.45);
 }
 
-/* Auto-retracting floating controls */
+/* Stacked sheets effect behind active sheet */
+.stacked-sheets {
+  position: relative;
+}
+
+.stacked-sheets::before,
+.stacked-sheets::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0 1rem 1rem 1rem;
+  border: 1px solid var(--paper-border);
+  background-color: var(--paper-surface);
+  pointer-events: none;
+}
+
+.stacked-sheets::before {
+  transform: translate(5px, 5px);
+  opacity: 0.75;
+  z-index: 0;
+}
+
+.stacked-sheets::after {
+  transform: translate(10px, 10px);
+  opacity: 0.45;
+  z-index: 0;
+}
+
+.stacked-sheets > .sheet-panel {
+  position: relative;
+  z-index: 1;
+}
+
+/* Auto-retracting floating desk controls */
 .floating-controls {
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .floating-controls.retracted {
-  opacity: 0.32;
-  transform: translateY(-4px) scale(0.96);
+  opacity: 0.45;
+  transform: translateY(-3px) scale(0.97);
 }
 
 .floating-controls.retracted:hover,

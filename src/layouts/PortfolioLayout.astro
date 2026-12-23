@@ -31,28 +31,38 @@ const { title = 'Christian Urbina — Portfolio' } = Astro.props;
       })();
     </script>
   </head>
-  <body class="min-h-screen flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
+  <body class="min-h-screen flex flex-col justify-between py-8 px-4 sm:px-8 lg:px-12 relative overflow-x-hidden">
+    <!-- Desk lamp cone of light -->
+    <div class="desk-lamp-light pointer-events-none fixed inset-0 z-30"></div>
+
     <FloatingControls />
 
-    <main class="w-full max-w-5xl mx-auto">
-      <!-- Color-coded Folder Tabs -->
-      <nav
-        aria-label="Portfolio sections"
-        class="flex items-end gap-1 sm:gap-1.5 overflow-x-auto pb-0 px-2 sm:px-4 no-scrollbar"
-      >
-        <TabDivider tabId="cover" label="Portada" color="slate" active={true} />
-        <TabDivider tabId="profile" label="Perfil" color="emerald" />
-        <TabDivider tabId="evidences" label="Evidencias" color="sky" />
-        <TabDivider tabId="experience" label="Experiencia" color="amber" />
-        <TabDivider tabId="credentials" label="Certificaciones" color="violet" />
-        <TabDivider tabId="contact" label="Contacto" color="rose" />
-      </nav>
+    <!-- Velvet Desk Mat resting on the wood desk -->
+    <div class="velvet-mat w-full max-w-6xl mx-auto my-auto rounded-3xl p-4 sm:p-8 lg:p-10 border border-stone-900/60 relative z-10">
+      <main id="portfolio-frame" class="w-full max-w-5xl mx-auto transition-all duration-300">
+        <!-- Color-coded Folder Tabs (hidden when briefcase is closed on cover) -->
+        <nav
+          id="folder-tabs"
+          aria-label="Portfolio sections"
+          class="hidden items-end gap-1 sm:gap-1.5 overflow-x-auto overflow-y-hidden pb-0 px-2 sm:px-4 no-scrollbar"
+        >
+          <TabDivider tabId="cover" label="Portada" color="slate" active={true} />
+          <TabDivider tabId="profile" label="Perfil" color="emerald" />
+          <TabDivider tabId="evidences" label="Evidencias" color="sky" />
+          <TabDivider tabId="experience" label="Experiencia" color="amber" />
+          <TabDivider tabId="credentials" label="Certificaciones" color="violet" />
+          <TabDivider tabId="contact" label="Contacto" color="rose" />
+        </nav>
 
-      <!-- Active Sheet Container -->
-      <div id="suitcase-body" class="relative">
-        <slot />
-      </div>
-    </main>
+        <!-- Active Sheet Container -->
+        <div id="suitcase-body" class="relative">
+          <slot />
+        </div>
+      </main>
+    </div>
+
+    <!-- Bottom edge of the wood desk -->
+    <div class="w-full h-3 mt-6 rounded-b-lg bg-[#3d2718] dark:bg-[#0f0b09] border-t border-white/10 shadow-2xl"></div>
 
     <script define:vars={{ translations }} is:inline>
       (function () {
@@ -67,10 +77,32 @@ const { title = 'Christian Urbina — Portfolio' } = Astro.props;
         const langLabel = document.getElementById('lang-label');
         const floatingControls = document.getElementById('floating-controls');
 
+        const folderTabs = document.getElementById('folder-tabs');
+        const suitcaseBody = document.getElementById('suitcase-body');
+        const portfolioFrame = document.getElementById('portfolio-frame');
+        const openClasses = ['bg-[#382117]', 'dark:bg-[#1e120d]', 'p-4', 'sm:p-6', 'rounded-2xl', 'border-2', 'border-[#23130c]', 'shadow-2xl', 'animate-briefcase-open'];
+
         function switchTab(tabId) {
           activeTab = tabId;
+          const isCover = tabId === 'cover';
+
+          if (folderTabs) {
+            folderTabs.classList.toggle('hidden', isCover);
+            folderTabs.classList.toggle('flex', !isCover);
+          }
+          if (suitcaseBody) {
+            suitcaseBody.classList.toggle('stacked-sheets', !isCover);
+          }
+          if (portfolioFrame) {
+            openClasses.forEach((cls) => portfolioFrame.classList.toggle(cls, !isCover));
+          }
+
           sheets.forEach((s) => {
-            if (s.getAttribute('data-sheet') === tabId) {
+            const sheetName = s.getAttribute('data-sheet');
+            if (sheetName !== 'cover') {
+              s.classList.add('min-h-[540px]', 'sm:h-[560px]', 'overflow-y-auto', 'no-scrollbar');
+            }
+            if (sheetName === tabId) {
               s.classList.remove('hidden');
               s.classList.remove('animate-sheet-in');
               void s.offsetWidth;
@@ -133,7 +165,12 @@ const { title = 'Christian Urbina — Portfolio' } = Astro.props;
           currentLang = lang;
           localStorage.setItem('lang', lang);
           document.documentElement.lang = lang;
-          if (langLabel) langLabel.textContent = lang === 'es' ? 'ES | en' : 'es | EN';
+          const cardFront = document.getElementById('lang-card-front');
+          const cardBack = document.getElementById('lang-card-back');
+          if (cardFront && cardBack) {
+            cardFront.textContent = lang.toUpperCase();
+            cardBack.textContent = lang === 'es' ? 'EN' : 'ES';
+          }
 
           const dict = translations[lang];
 
